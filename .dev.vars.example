@@ -1,0 +1,4 @@
+AUTH_SECRET="replace-me-with-a-random-string"
+ADMIN_PASSWORD="123456"
+SITE_NAME="福利小站"
+SITE_THEME="mist-blue"

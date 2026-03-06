@@ -1,0 +1,88 @@
+name: Bug Report
+description: 报告可复现的问题（错误、异常、回归）
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量按模板填写，方便快速定位。
+
+  - type: input
+    id: summary
+    attributes:
+      label: 问题概述
+      description: 用一句话说明问题现象。
+      placeholder: 例如：支付成功后订单仍停留在 pending
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按顺序写出最小复现步骤。
+      placeholder: |
+        1. 访问 ...
+        2. 点击 ...
+        3. 看到 ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      placeholder: 例如：支付完成后订单应变为 delivered
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      placeholder: 例如：订单 10 分钟后仍为 pending
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本信息
+      description: 例如 v0.1.0 / main 最新 commit。
+      placeholder: v0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact_area
+    attributes:
+      label: 影响范围
+      description: 勾选最接近的问题范围。
+      options:
+        - 登录（Connect）
+        - 下单与库存预留
+        - 支付与 notify 回调
+        - 订单查询与发货展示
+        - 管理后台
+        - 部署与环境配置
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图（可选）
+      description: 请脱敏后粘贴日志或截图。
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已阅读 README 与部署/发布文档
+          required: true
+        - label: 我已确认这不是安全漏洞公开披露（安全问题走 SECURITY 流程）
+          required: true

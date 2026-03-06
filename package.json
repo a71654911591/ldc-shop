@@ -1,0 +1,31 @@
+{
+  "name": "ldc-shop-lite",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+ 
+  "scripts": {
+    "dev": "npm run build && wrangler dev --local",
+    "check": "tsc --noEmit && vue-tsc -p frontend/tsconfig.json --noEmit",
+    "build": "vite build --config frontend/vite.config.ts",
+    "deploy": "npm run check && npm run build && wrangler deploy",
+    "db:local": "wrangler d1 migrations apply ldc-shop-lite --local",
+    "db:remote": "wrangler d1 migrations apply ldc-shop-lite"
+  },
+
+
+  "dependencies": {
+    "hono": "^4.6.0",
+    "js-md5": "^0.8.3",
+    "vue": "^3.5.22",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@cloudflare/workers-types": "^4.20250205.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.19",
+    "vue-tsc": "^2.1.6",
+    "wrangler": "^4.63.0"
+  }
+}

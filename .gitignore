@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+.npm-cache/
+.npm-cache-user/
+
+# wrangler
+.wrangler/
+dist-spa/
+
+# env
+.dev.vars
+.env*
+
+# logs
+*.log
+.tmp*
+
+# local-only process docs (not committed)
+docs/local/
+
+
+# local reference workspace (not committed)
+reference/*
+!reference/.gitkeep

@@ -1,0 +1,45 @@
+name: Usage Question
+description: 提问使用方法、配置疑问或行为说明
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: input
+    id: summary
+    attributes:
+      label: 问题一句话概述
+      placeholder: 例如：本地联调时如何绕过 OAuth 登录？
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 背景信息
+      description: 你当前在做什么、卡在哪一步。
+      placeholder: 例如：按部署文档配置后，回调地址不生效
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已尝试的方案
+      description: 写出已尝试的方法，避免重复排查。
+      placeholder: 例如：已检查 APP_URL、Notify URL、Return URL 是否一致
+    validations:
+      required: true
+
+  - type: input
+    id: docs
+    attributes:
+      label: 参考文档（可选）
+      description: 写出你已参考的文档路径。
+      placeholder: docs/public/DEPLOY_CLOUDFLARE.md
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已先阅读 README 与 docs/public 文档
+          required: true
